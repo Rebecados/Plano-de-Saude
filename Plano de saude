@@ -1,0 +1,30 @@
+<!-- Radio Buttons -->
+<div class="form-group">
+  <label>Você possui plano de saúde?</label>
+  <div class="radio-group">
+    <input type="radio" id="plano_sim" name="plano_saude" value="sim" onchange="togglePlanoCadastro()" />
+    <label for="plano_sim">Sim</label>
+    <input type="radio" id="plano_nao" name="plano_saude" value="nao" checked onchange="togglePlanoCadastro()" />
+    <label for="plano_nao">Não</label>
+  </div>
+</div>
+
+<!-- Campo que aparece -->
+<div class="form-group hidden" id="plano_nome_group">
+  <label for="plano_nome">Qual plano de saúde?</label>
+  <input type="text" id="plano_nome" name="plano_nome" />
+</div>
+
+<script>
+  function togglePlanoCadastro() {
+    const planoSim = document.getElementById('plano_sim');
+    const planoGroup = document.getElementById('plano_nome_group');
+
+    if (planoSim.checked) {
+      planoGroup.classList.remove('hidden');
+    } else {
+      planoGroup.classList.add('hidden');
+      document.getElementById('plano_nome').value = '';
+    }
+  }
+</script>
